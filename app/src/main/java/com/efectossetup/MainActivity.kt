@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.Gravity
@@ -14,6 +15,8 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatButton
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.json.JSONArray
@@ -62,7 +65,7 @@ class PedalAdapter(
         // Apply accent color
         holder.accentStrip.setBackgroundColor(pedal.accentColor)
         holder.tvPedalName.setTextColor(pedal.accentColor)
-        holder.btnEdit.backgroundTintList = ColorStateList.valueOf(pedal.accentColor)
+        ViewCompat.setBackgroundTintList(holder.btnEdit, ColorStateList.valueOf(pedal.accentColor))
         holder.btnEdit.setTextColor(Color.BLACK)
 
         // Name and chevron
@@ -86,7 +89,7 @@ class PedalAdapter(
                 typeface = Typeface.MONOSPACE
                 setTextColor(Color.WHITE)
                 gravity = Gravity.START
-                letterSpacing = 0.05f
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) letterSpacing = 0.05f
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -151,11 +154,12 @@ class PedalAdapter(
 
         lines.forEach { addLine(it) }
 
-        val addLineBtn = Button(context).apply {
+        // AppCompatButton para que el tinte funcione tambien antes de Android 5
+        val addLineBtn = AppCompatButton(context).apply {
             text = "+ LÍNEA"
             textSize = 12f
             setTextColor(Color.BLACK)
-            backgroundTintList = ColorStateList.valueOf(pedal.accentColor)
+            ViewCompat.setBackgroundTintList(this, ColorStateList.valueOf(pedal.accentColor))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
